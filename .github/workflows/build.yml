@@ -5,7 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: git clone --depth 1 https://github.com/jmpews/Dobby
-
+      - run: |
+          sed -i 's/\(cdecl([A-Za-z0-9_]*)\)@PAGEOFF/:lo12:\1/; s/@PAGE//' Dobby/source/TrampolineBridge/ClosureTrampolineBridge/arm64/closure_bridge_arm64.asm
       - run: |
           cat > CMakeLists.txt <<'EOF'
           cmake_minimum_required(VERSION 3.18)
