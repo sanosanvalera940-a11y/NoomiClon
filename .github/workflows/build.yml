@@ -180,6 +180,9 @@ jobs:
 
       - run: |
           cmake -B build \
+                - run: |
+          sed -i '/Dobby/d; s/dobby_static //' CMakeLists.txt
+          sed -i '/dobby\.h/d; /dobby_dummy_func_t\*/d; s/DobbyHook(target,.*/origUpdate = reinterpret_cast<decltype(origUpdate)>(target); *static_cast<void**>(update) = reinterpret_cast<void*>(hookedUpdate);/' main.cpp
             -DCMAKE_TOOLCHAIN_FILE=$ANDROID_NDK_LATEST_HOME/build/cmake/android.toolchain.cmake \
             -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-24 \
             -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_BUILD_TYPE=Release
